@@ -264,6 +264,7 @@ HTTP 传输会自动维护 `Mcp-Session-Id` 与 `MCP-Protocol-Version`，`tools/
 │   ├── tools/
 │   │   ├── data.py             城市 / 气候 / 景点 / 铁路 / 美食的硬编码数据
 │   │   ├── registry.py         工具注册表、参数校验、启停状态
+│   │   ├── state_store.py      工具启停状态的持久化（data/tool_states.json）
 │   │   ├── weather.py          天气判断
 │   │   ├── trains.py           车票 / 航班查询
 │   │   ├── attractions.py      景点推荐
