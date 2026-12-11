@@ -1,0 +1,33 @@
+{
+  "servers": [
+    {
+      "name": "travel-extra",
+      "type": "stdio",
+      "command": [
+        "python3",
+        "-m",
+        "backend.mcp.server_travel"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "weather-openmeteo",
+      "type": "stdio",
+      "command": [
+        "python3",
+        "-m",
+        "backend.mcp.server_weather"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "mcd-mcp",
+      "type": "streamablehttp",
+      "url": "https://mcp.mcd.cn",
+      "headers": {
+        "Authorization": "Bearer YOUR_MCP_TOKEN"
+      },
+      "enabled": false
+    }
+  ]
+}

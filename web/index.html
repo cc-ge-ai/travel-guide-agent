@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>旅小行 · 本地旅游攻略 Agent</title>
+<link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="12.5" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M21.5 10.5 18 18l-7.5 3.5L14 14l7.5-3.5Z" fill="currentColor" opacity=".85"/>
+        <circle cx="16" cy="16" r="1.6" fill="#0f1216"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <h1>旅小行</h1>
+      <p>本地 Qwen3-0.6B 驱动的旅游攻略 Agent · 工具调用 / MCP / 全链路轨迹</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="pill" id="modelPill"><i class="dot"></i>模型检测中…</span>
+    <span class="pill" id="mcpPill"><i class="dot"></i>MCP 检测中…</span>
+    <button class="ghost" id="newSessionBtn">新会话</button>
+    <button class="ghost" id="toolsBtn">工具与 MCP</button>
+    <button class="ghost" id="traceToggle">隐藏轨迹</button>
+  </div>
+</header>
+
+<main class="shell" id="shell">
+  <aside class="sidebar">
+    <div class="side-head">
+      <span>任务轨迹</span>
+      <button class="icon-btn" id="refreshTasks" title="刷新列表">
+        <svg viewBox="0 0 20 20"><path d="M16.5 10a6.5 6.5 0 1 1-1.9-4.6M16.5 3.5v4h-4" /></svg>
+      </button>
+    </div>
+    <div class="task-list" id="taskList"></div>
+    <div class="side-foot">所有任务与模型调用都在本机完成</div>
+  </aside>
+
+  <section class="chat">
+    <div class="messages" id="messages"></div>
+    <form class="composer" id="composer">
+      <textarea id="input" rows="1" placeholder="例如：下周末从上海去杭州玩 2 天，2 个人，喜欢自然风景"></textarea>
+      <div class="composer-bar">
+        <div class="examples" id="examples"></div>
+        <button class="send" id="sendBtn" type="submit">
+          <span>规划行程</span>
+          <svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <aside class="trace" id="tracePanel">
+    <div class="trace-head">
+      <div class="trace-title">
+        <h2>任务轨迹</h2>
+        <code id="traceTaskId">—</code>
+      </div>
+      <div class="trace-tabs" id="traceTabs">
+        <button data-tab="timeline" class="active">时间线</button>
+        <button data-tab="raw">原始 JSON</button>
+      </div>
+    </div>
+    <div class="trace-stats" id="traceStats"></div>
+    <div class="trace-filter" id="traceFilter">
+      <button data-filter="all" class="active">全部</button>
+      <button data-filter="llm">模型</button>
+      <button data-filter="tool">工具</button>
+      <button data-filter="mcp">MCP</button>
+      <button data-filter="warn">异常</button>
+      <button class="spacer" id="downloadTrace">导出</button>
+    </div>
+    <div class="trace-body" id="traceBody">
+      <div class="empty">
+        <div class="empty-graphic">
+          <svg viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="42" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 6"/>
+            <circle cx="60" cy="18" r="5" fill="currentColor" opacity=".7"/>
+            <circle cx="60" cy="60" r="7" fill="currentColor" opacity=".9"/>
+            <path d="M60 27v26" stroke="currentColor" stroke-opacity=".45"/>
+            <path d="M60 60l24 14" stroke="currentColor" stroke-opacity=".45"/>
+            <circle cx="84" cy="74" r="4" fill="currentColor" opacity=".5"/>
+          </svg>
+        </div>
+        <p>发送一个需求，这里实时展示 Agent 的每一步：解析 → 决策 → 工具调用 → 结果 → 组装</p>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div>
+      <h2>工具与 MCP 管理</h2>
+      <p>本地工具可直接测试；MCP 服务可配置、测试并浏览可调用工具</p>
+    </div>
+    <button class="icon-btn" id="closeDrawer" title="关闭">
+      <svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg>
+    </button>
+  </div>
+  <div class="drawer-tabs" id="drawerTabs">
+    <button data-tab="tools" class="active">本地工具</button>
+    <button data-tab="mcp">MCP 服务</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

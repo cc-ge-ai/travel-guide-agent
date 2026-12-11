@@ -1,0 +1,8 @@
+.DS_Store
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+data/tasks/*.json
+data/tool_states.json
+.venv/
